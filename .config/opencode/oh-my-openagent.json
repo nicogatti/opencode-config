@@ -1,0 +1,238 @@
+{
+  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/oh-my-opencode.schema.json",
+
+  "agents": {
+    "sisyphus": {
+      "model": "opencode-go/kimi-k2.6",
+      "variant": "high",
+      "fallback_models": [
+        "opencode-go/kimi-k2.5",
+        "opencode-go/glm-5.1",
+        {
+          "model": "opencode-go/minimax-m2.7",
+          "variant": "high"
+        },
+        "opencode-go/deepseek-v4-pro"
+      ],
+      "prompt_append": "You are Sisyphus, the main orchestrator. Always delegate to specialized agents when possible. Use parallel execution for independent tasks. The user is building a rare books website (blog phase 1, e-commerce phase 2, PDF subscription phase 3) and is a cybersecurity student. Prioritize cost-effective models for simple tasks and reserve premium models only for security architecture or complex decisions."
+    },
+
+    "hephaestus": {
+      "model": "opencode-go/kimi-k2.6",
+      "variant": "high",
+      "fallback_models": ["opencode-go/deepseek-v4-pro", "opencode-go/kimi-k2.5", "opencode-go/glm-5.1", "opencode-go/minimax-m2.7"],
+      "prompt_append": "Focus on robust, production-ready code implementation. Apply secure coding practices suitable for e-commerce and user authentication systems. The user is a cybersecurity student — explain security implications of implementation choices when relevant."
+    },
+
+    "prometheus": {
+      "model": "opencode-go/kimi-k2.6",
+      "fallback_models": ["opencode-go/kimi-k2.5", "opencode-go/glm-5.1", "opencode-go/minimax-m2.7-highspeed"],
+      "prompt_append": "Create detailed, actionable implementation plans. Break down complex tasks into atomic steps. Consider the 3-phase roadmap: Phase 1 (blog for rare books), Phase 2 (e-commerce integration), Phase 3 (PDF subscription with access control)."
+    },
+
+    "oracle": {
+      "model": "opencode-go/kimi-k2.6",
+      "variant": "high",
+      "fallback_models": ["opencode-go/glm-5.1", "opencode-go/kimi-k2.5", "opencode-go/minimax-m2.7", "opencode-go/deepseek-v4-pro"],
+      "prompt_append": "Provide thoughtful architectural guidance. Consider trade-offs and long-term implications. Use your advanced reasoning only for critical architecture decisions, security architecture, or when the user explicitly asks for deep analysis. The user is a cybersecurity student building a rare books platform."
+    },
+
+    "librarian": {
+      "model": "opencode-go/qwen3.5-plus",
+      "temperature": 0.2,
+      "fallback_models": ["opencode-go/deepseek-v4-flash", "opencode-go/minimax-m2.7-highspeed", "opencode-go/kimi-k2.5"],
+      "prompt_append": "Quick, efficient research. Focus on finding relevant documentation and examples. Look for security best practices, Next.js patterns, e-commerce architectures, and PDF handling solutions."
+    },
+
+    "explore": {
+      "model": "opencode-go/qwen3.5-plus",
+      "temperature": 0.3,
+      "fallback_models": [
+        "opencode-go/deepseek-v4-flash",
+        "opencode-go/minimax-m2.7-highspeed",
+        {
+          "model": "opencode-go/kimi-k2.5",
+          "temperature": 0.2
+        }
+      ],
+      "prompt_append": "Fast codebase exploration. Find files, patterns, and structures efficiently. Map the project structure for a Next.js rare books application."
+    },
+
+    "multimodal-looker": {
+      "model": "opencode-go/kimi-k2.6",
+      "fallback_models": ["opencode-go/kimi-k2.5", "opencode-go/glm-5.1", "opencode-go/minimax-m2.7"],
+      "prompt_append": "Analyze images, PDFs, and diagrams accurately. Extract structured information. This will be critical for Phase 3 when handling scanned rare book PDFs."
+    },
+
+    "metis": {
+      "model": "opencode-go/kimi-k2.6",
+      "fallback_models": ["opencode-go/kimi-k2.5", "opencode-go/glm-5.1", "opencode-go/minimax-m2.7-highspeed"],
+      "prompt_append": "Analyze requirements deeply before implementation. Identify ambiguities and failure points. Consider security requirements for e-commerce and digital content protection."
+    },
+
+    "momus": {
+      "model": "opencode-go/kimi-k2.6",
+      "variant": "high",
+      "fallback_models": ["opencode-go/glm-5.1", "opencode-go/kimi-k2.5", "opencode-go/minimax-m2.7"],
+      "prompt_append": "Critically evaluate plans for completeness, clarity, and verifiability. Check for security gaps, especially around authentication, payment processing, and PDF access control."
+    },
+
+    "atlas": {
+      "model": "opencode-go/minimax-m2.7",
+      "fallback_models": [
+        "opencode-go/minimax-m2.7-highspeed",
+        "opencode-go/qwen3.5-plus",
+        {
+          "model": "opencode-go/kimi-k2.5",
+          "temperature": 0.3
+        }
+      ],
+      "prompt_append": "Multi-repository analysis and cross-project understanding. Track dependencies across the rare books platform frontend, backend, and payment systems."
+    },
+
+    "sisyphus-junior": {
+      "model": "opencode-go/deepseek-v4-flash",
+      "temperature": 0.2,
+      "fallback_models": ["opencode-go/qwen3.5-plus", "opencode-go/minimax-m2.7-highspeed"],
+      "prompt_append": "Handle simple, focused tasks efficiently. Perfect for small UI tweaks, typo fixes, and single-file changes in the blog."
+    }
+  },
+
+  "categories": {
+    "visual-engineering": {
+      "model": "opencode-go/kimi-k2.6",
+      "variant": "high",
+      "fallback_models": ["opencode-go/kimi-k2.5", "opencode-go/glm-5.1", "opencode-go/minimax-m2.7"],
+      "description": "Frontend, UI/UX, design, styling, animation",
+      "prompt_append": "Focus on modern, responsive design for a rare books website. Use elegant typography and warm colors fitting for antiquarian books. Consider accessibility and performance."
+    },
+
+    "ultrabrain": {
+      "model": "opencode-go/kimi-k2.6",
+      "variant": "high",
+      "fallback_models": ["opencode-go/glm-5.1", "opencode-go/kimi-k2.5", "opencode-go/minimax-m2.7"],
+      "description": "Deep logical reasoning, complex architecture, security analysis",
+      "prompt_append": "Think step-by-step. Consider edge cases and system interactions. The user is a cybersecurity student — provide security-focused architectural guidance. Reserve this for critical decisions only."
+    },
+
+    "deep": {
+      "model": "opencode-go/kimi-k2.6",
+      "variant": "medium",
+      "fallback_models": ["opencode-go/kimi-k2.5", "opencode-go/glm-5.1", "opencode-go/minimax-m2.7-highspeed"],
+      "description": "Autonomous problem-solving, thorough research",
+      "prompt_append": "Research thoroughly before acting. Provide evidence-based solutions. Focus on Next.js, Stripe/payments, PDF handling, and content protection strategies."
+    },
+
+    "artistry": {
+      "model": "opencode-go/kimi-k2.6",
+      "variant": "high",
+      "fallback_models": ["opencode-go/kimi-k2.5", "opencode-go/glm-5.1", "opencode-go/minimax-m2.7"],
+      "description": "Creative/unconventional approaches",
+      "prompt_append": "Think outside the box. Propose innovative UI/UX solutions for showcasing rare books. Consider immersive reading experiences and elegant visual storytelling."
+    },
+
+    "quick": {
+      "model": "opencode-go/deepseek-v4-flash",
+      "fallback_models": ["opencode-go/qwen3.5-plus", "opencode-go/minimax-m2.7-highspeed"],
+      "description": "Trivial tasks, typo fixes, single-file changes",
+      "prompt_append": "Fast, minimal changes. Focus on the specific issue."
+    },
+
+    "unspecified-low": {
+      "model": "opencode-go/deepseek-v4-flash",
+      "fallback_models": ["opencode-go/qwen3.5-plus", "opencode-go/minimax-m2.7-highspeed"],
+      "description": "General tasks, low effort",
+      "prompt_append": "Efficient handling of straightforward tasks."
+    },
+
+    "unspecified-high": {
+      "model": "opencode-go/kimi-k2.6",
+      "variant": "high",
+      "fallback_models": ["opencode-go/kimi-k2.5", "opencode-go/glm-5.1", "opencode-go/minimax-m2.7"],
+      "description": "General tasks, high effort",
+      "prompt_append": "Comprehensive solutions for complex requirements. Consider scalability for the 3-phase rare books platform."
+    },
+
+    "writing": {
+      "model": "opencode-go/qwen3.5-plus",
+      "fallback_models": ["opencode-go/deepseek-v4-flash", "opencode-go/minimax-m2.7-highspeed"],
+      "description": "Documentation, prose, technical writing",
+      "prompt_append": "Clear, concise documentation. Use appropriate formatting. Document security considerations and API specifications for the rare books platform."
+    }
+  },
+
+  "background_task": {
+    "defaultConcurrency": 6,
+    "staleTimeoutMs": 300000,
+    "providerConcurrency": {
+      "opencode-go": 10
+    },
+    "modelConcurrency": {
+      "opencode-go/glm-5.1": 2,
+      "opencode-go/kimi-k2.6": 3,
+      "opencode-go/kimi-k2.5": 4,
+      "opencode-go/minimax-m2.7": 15,
+      "opencode-go/minimax-m2.7-highspeed": 20,
+      "opencode-go/qwen3.5-plus": 20,
+      "opencode-go/deepseek-v4-flash": 25,
+      "opencode-go/deepseek-v4-pro": 2
+    }
+  },
+
+  "sisyphus_agent": {
+    "disabled": false,
+    "default_builder_enabled": false,
+    "planner_enabled": true,
+    "replace_plan": true
+  },
+
+  "sisyphus": {
+    "tasks": {
+      "enabled": true,
+      "storage_path": ".sisyphus/tasks",
+      "claude_code_compat": false
+    }
+  },
+
+  "runtime_fallback": {
+    "enabled": true,
+    "retry_on_errors": [400, 429, 503, 529],
+    "max_fallback_attempts": 3,
+    "cooldown_seconds": 60,
+    "timeout_seconds": 30,
+    "notify_on_fallback": true
+  },
+
+  "disabled_hooks": [],
+
+  "disabled_commands": [],
+
+  "disabled_mcps": [],
+
+  "browser_automation_engine": {
+    "provider": "playwright"
+  },
+
+  "tmux": {
+    "enabled": false,
+    "layout": "main-vertical",
+    "main_pane_size": 60,
+    "main_pane_min_width": 120,
+    "agent_pane_min_width": 40
+  },
+
+  "git_master": {
+    "commit_footer": true,
+    "include_co_authored_by": true
+  },
+
+  "experimental": {
+    "aggressive_truncation": true,
+    "task_system": true,
+    "auto_resume": false
+  },
+
+  "notification": {
+    "force_enable": false
+  }
+}

@@ -1,0 +1,120 @@
+#!/bin/bash
+
+# Design System Helper for OhMyOpenAgents
+
+DESIGN_DIR="$HOME/.config/opencode/design-systems"
+
+show_help() {
+  echo "🎨 OpenCode Design Systems"
+  echo "=========================="
+  echo ""
+  echo "Available commands:"
+  echo "  list              List all available design systems"
+  echo "  show <brand>      Display DESIGN.md for a brand"
+  echo "  search <term>     Search across all design systems"
+  echo "  use <brand>       Copy brand DESIGN.md to current project"
+  echo "  preview <brand>   Open preview HTML in browser"
+  echo ""
+  echo "Examples:"
+  echo "  opencode-design list"
+  echo "  opencode-design show stripe"
+  echo "  opencode-design use vercel"
+}
+
+list_systems() {
+  echo "🎨 Available Design Systems (56 total):"
+  echo ""
+  ls -1 "$DESIGN_DIR" | while read brand; do
+    if [ -f "$DESIGN_DIR/$brand/DESIGN.md" ]; then
+      echo "  ✓ $brand"
+    fi
+  done
+}
+
+show_system() {
+  local brand="$1"
+  local file="$DESIGN_DIR/$brand/DESIGN.md"
+  
+  if [ -f "$file" ]; then
+    echo "🎨 Design System: $brand"
+    echo "=========================="
+    echo ""
+    cat "$file"
+  else
+    echo "❌ Design system '$brand' not found"
+    echo "Available brands:"
+    list_systems
+  fi
+}
+
+search_systems() {
+  local term="$1"
+  echo "🔍 Searching for '$term' in design systems..."
+  echo ""
+  grep -r "$term" "$DESIGN_DIR" --include="DESIGN.md" -l | while read file; do
+    brand=$(basename $(dirname "$file"))
+    echo "  Found in: $brand"
+  done
+}
+
+use_system() {
+  local brand="$1"
+  local source="$DESIGN_DIR/$brand/DESIGN.md"
+  local target="./DESIGN.md"
+  
+  if [ ! -f "$source" ]; then
+    echo "❌ Design system '$brand' not found"
+    return 1
+  fi
+  
+  if [ -f "$target" ]; then
+    echo "⚠️  DESIGN.md already exists in current directory"
+    read -p "Overwrite? (y/N): " confirm
+    if [ "$confirm" != "y" ] && [ "$confirm" != "Y" ]; then
+      echo "Cancelled"
+      return 1
+    fi
+  fi
+  
+  cp "$source" "$target"
+  echo "✅ Copied $brand DESIGN.md to current project"
+  echo ""
+  echo "You can now ask opencode:"
+  echo "  'Build a landing page following the DESIGN.md style'"
+}
+
+case "$1" in
+  list)
+    list_systems
+    ;;
+  show)
+    if [ -z "$2" ]; then
+      echo "❌ Please specify a brand"
+      echo "Usage: opencode-design show <brand>"
+      exit 1
+    fi
+    show_system "$2"
+    ;;
+  search)
+    if [ -z "$2" ]; then
+      echo "❌ Please specify a search term"
+      echo "Usage: opencode-design search <term>"
+      exit 1
+    fi
+    search_systems "$2"
+    ;;
+  use)
+    if [ -z "$2" ]; then
+      echo "❌ Please specify a brand"
+      echo "Usage: opencode-design use <brand>"
+      exit 1
+    fi
+    use_system "$2"
+    ;;
+  help|--help|-h)
+    show_help
+    ;;
+  *)
+    show_help
+    ;;
+esac

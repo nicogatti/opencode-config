@@ -1,0 +1,15 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugin": [
+    "oh-my-openagent@latest",
+    "ecc-universal"
+  ],
+  "provider": {},
+  "mcp": {
+    "apple-mail": {
+      "type": "local",
+      "command": ["bash", "/Users/nicogatti/.local/share/apple-mail-mcp/plugin/start_mcp.sh", "--read-only"],
+      "enabled": true
+    }
+  }
+}
